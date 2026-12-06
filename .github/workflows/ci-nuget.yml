@@ -28,7 +28,7 @@ jobs:
           #   name: Mobile,
           #   patch_target: m,
           #   package_path: OTAPI.Mobile.nupkg,
-          # },
+          # }
           # {
           #   name: tModLoader,
           #   patch_target: t,
@@ -46,6 +46,14 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj', '**/*.slnf', '**/packages.lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
 
       - name: Build the project
         run: |
